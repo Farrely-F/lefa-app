@@ -23,7 +23,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${nunito.variable} antialiased bg-cream text-ink`}>
         <div className="min-h-screen bg-cream flex justify-center">
-          <div className="w-full max-w-md bg-white min-h-screen shadow-2xl relative flex flex-col">
+          <div className="w-full max-w-md md:max-w-none bg-white min-h-screen shadow-2xl relative flex flex-col">
             <Providers>{children}</Providers>
           </div>
         </div>
