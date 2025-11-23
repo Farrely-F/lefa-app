@@ -76,6 +76,18 @@ export default function HomePage() {
         <div className="absolute -right-10 -bottom-10 opacity-10">
           <Trophy size={200} />
         </div>
+
+        {/* Claim Button Overlay */}
+        <div className="absolute top-4 right-4 z-20">
+          <Link href="/scan?type=claim_badge">
+            <Button
+              size="sm"
+              className="bg-white text-nature hover:bg-white/90 border-0 shadow-lg font-black animate-pulse"
+            >
+              CLAIM BADGE
+            </Button>
+          </Link>
+        </div>
       </section>
 
       {/* Quick Actions */}

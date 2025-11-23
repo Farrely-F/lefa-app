@@ -161,7 +161,10 @@ export const PageTransition = ({ children }) => (
 
 ## 7. Development Rules & Best Practices
 
-1.  **Strict Types:** Define interfaces for all Data (e.g., `interface Quest`, `interface UserProfile`). No `any`.
+1.  **Strict Types:** Define interfaces for all Data (e.g., `interface Quest`, `interface UserProfile`). **Avoid `any` at all costs.**
+    - Use `unknown` if the type is truly not known yet, but prefer narrowing.
+    - Ensure all props and state variables are typed.
+    - Use `zod` for schema validation where appropriate.
 2.  **Server Components Default:** By default, pages are Server Components. Add `'use client'` _only_ at the top of leaf components (buttons, interactive maps, forms).
 3.  **Image Optimization:** Use `next/image` for all assets.
     - _Pro-tip:_ For the Map pins, use SVGs to keep performance high.

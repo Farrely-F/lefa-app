@@ -1,47 +1,67 @@
 "use client";
 import { PageTransition } from "@/components/layout/page-transition";
 import { Button } from "@/components/ui/button";
-import { QrCode, ScanLine } from "lucide-react";
+import { ScanLine } from "lucide-react";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function ScanPage() {
-  const [scanning, setScanning] = useState(true);
+  const [isScanning, setIsScanning] = useState(true);
 
   return (
     <PageTransition className="flex flex-col h-full p-6">
-      <header className="mb-6 text-center">
-        <h1 className="font-black text-2xl text-ink">Scan QR Code</h1>
-        <p className="text-gray-400 font-bold">
-          Find a Lefa QR spot to earn rewards!
-        </p>
-      </header>
+      <div className="relative z-10 flex flex-col items-center justify-center h-full gap-8">
+        <div className="relative">
+          <div className="w-64 h-64 border-4 border-white/20 rounded-3xl overflow-hidden relative">
+            <div className="absolute inset-0 bg-black/20" />
 
-      <div className="flex-1 flex flex-col items-center justify-center gap-8">
-        <div className="relative w-64 h-64 bg-black/5 rounded-3xl flex items-center justify-center overflow-hidden border-4 border-dashed border-gray-300">
-          {scanning ? (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent via-brand/20 to-transparent animate-scan" />
-              <ScanLine className="text-brand w-12 h-12 animate-pulse" />
-              <p className="absolute bottom-4 text-xs font-bold text-gray-400">
-                Searching for QR...
-              </p>
-            </>
-          ) : (
-            <QrCode className="text-gray-300 w-24 h-24" />
-          )}
+            {/* Scanning Animation */}
+            {isScanning && (
+              <div className="absolute inset-0 z-10">
+                <div className="w-full h-1 bg-brand shadow-[0_0_20px_rgba(88,167,0,0.8)] animate-[scan_2s_ease-in-out_infinite]" />
+              </div>
+            )}
+
+            <ScanLine
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-white/50 w-32 h-32"
+              strokeWidth={1}
+            />
+          </div>
+
+          {/* Corner Markers */}
+          <div className="absolute -top-1 -left-1 w-8 h-8 border-t-4 border-l-4 border-brand rounded-tl-xl" />
+          <div className="absolute -top-1 -right-1 w-8 h-8 border-t-4 border-r-4 border-brand rounded-tr-xl" />
+          <div className="absolute -bottom-1 -left-1 w-8 h-8 border-b-4 border-l-4 border-brand rounded-bl-xl" />
+          <div className="absolute -bottom-1 -right-1 w-8 h-8 border-b-4 border-r-4 border-brand rounded-br-xl" />
         </div>
 
-        <div className="flex flex-col gap-3 w-full max-w-xs">
-          <Button
-            variant={scanning ? "destructive" : "default"}
-            onClick={() => setScanning(!scanning)}
-            className="w-full"
-          >
-            {scanning ? "Stop Scanning" : "Start Camera"}
-          </Button>
-          <p className="text-center text-xs text-gray-400 font-medium">
-            Ensure you are close to the QR code and have good lighting.
+        <div className="text-center space-y-2">
+          <h2 className="text-white font-black text-2xl">Scan QR Code</h2>
+          <p className="text-white/80 font-medium max-w-xs mx-auto">
+            Point your camera at a Lefa Ranger&apos;s QR code to verify your
+            visit.
           </p>
+        </div>
+
+        <div className="flex flex-col gap-4 w-full max-w-xs">
+          <Button
+            size="lg"
+            variant={isScanning ? "destructive" : "default"}
+            onClick={() => setIsScanning(!isScanning)}
+            className="w-full font-black"
+          >
+            {isScanning ? "STOP SCANNING" : "START CAMERA"}
+          </Button>
+
+          {/* Simulation Button */}
+          <Link href="/mint-success">
+            <Button
+              variant="nature"
+              className="w-full font-black border-2 border-white/20"
+            >
+              🤖 SIMULATE RANGER SCAN
+            </Button>
+          </Link>
         </div>
       </div>
     </PageTransition>

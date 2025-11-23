@@ -1,4 +1,5 @@
 import { BottomNav } from "@/components/layout/bottom-nav";
+import { OnboardingCheck } from "@/components/features/onboarding-check";
 
 export default function MainLayout({
   children,
@@ -6,11 +7,10 @@ export default function MainLayout({
   children: React.ReactNode;
 }) {
   return (
-    <>
-      <div className="flex-1 pb-24 overflow-y-auto no-scrollbar">
-        {children}
-      </div>
+    <div className="flex flex-col min-h-screen pb-24">
+      <OnboardingCheck />
+      <div className="flex-1">{children}</div>
       <BottomNav />
-    </>
+    </div>
   );
 }

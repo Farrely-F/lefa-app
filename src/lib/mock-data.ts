@@ -8,6 +8,7 @@ export const CURRENT_USER = {
   badges: [
     { id: 1, name: "Java Explorer", icon: "🌋", date: "2023-10-12" },
     { id: 2, name: "Culinary Master", icon: "🍜", date: "2023-11-05" },
+    // { id: 3, name: "West Java", icon: "🐯", date: "2023-11-23" }, // To be claimed
   ],
 };
 
@@ -15,8 +16,6 @@ export const QUESTS = [
   {
     id: 1,
     title: "Taste Garut Coffee",
-    description:
-      "Visit Warung Bu Siti and enjoy a cup of authentic Garut Arabica.",
     points: 500,
     location: "Warung Bu Siti, Garut",
     image:
@@ -50,4 +49,13 @@ export const PROVINCE_PROGRESS = {
   collected: 3,
   total: 27,
   nextReward: "Free Train Ticket to Bandung",
+};
+
+export const NEW_BADGE = {
+  id: 3,
+  name: "West Java",
+  icon: "🐯",
+  description:
+    "Official Province Badge of West Java. Proof of visit verified by Lefa Ranger.",
+  date: new Date().toISOString().split("T")[0],
 };
