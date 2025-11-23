@@ -1,8 +1,4 @@
 import "@/app/globals.css";
-import { Nunito } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const nunito = Nunito({ subsets: ["latin"], variable: "--font-nunito" });
 
 export const metadata = {
   title: "Lefa Admin Portal",
